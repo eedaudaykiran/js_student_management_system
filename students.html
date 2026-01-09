@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Students</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+
+    <nav class="top-nav">
+        <h2>📋 Students</h2>
+        <div class="nav-right">
+            <button onclick="toggleTheme()">🌙</button>
+            <a href="dashboard.html" class="back-btn">⬅ Back</a>
+        </div>
+    </nav>
+
+    <div class="container">
+
+        <!-- Admin Form -->
+        <div class="form-card" id="adminForm">
+            <h3 id="formTitle">Add Student</h3>
+            <input type="hidden" id="editId">
+
+            <input type="text" id="name" placeholder="Student Name">
+            <input type="number" id="age" placeholder="Age">
+            <input type="email" id="email" placeholder="Email">
+
+            <button onclick="addStudent()" id="addBtn">Add Student</button>
+            <button onclick="updateStudent()" id="updateBtn" style="display:none;">Update Student</button>
+        </div>
+
+        <!-- List -->
+        <div class="table-card">
+
+            <div class="list-controls">
+                <input type="text" id="searchInput" placeholder="Search by name..." onkeyup="searchStudents()">
+
+                <select id="ageFilter" onchange="filterStudents()">
+                    <option value="">All Ages</option>
+                    <option value="18">18</option>
+                    <option value="19">19</option>
+                    <option value="20">20</option>
+                    <option value="21">21</option>
+                    <option value="22">22</option>
+                </select>
+            </div>
+
+            <table>
+                <thead>
+                    <tr>
+                        <th>Name</th>
+                        <th>Age</th>
+                        <th>Email</th>
+                        <th id="actionHeader" class="action-col">Action</th>
+                    </tr>
+                </thead>
+                <tbody id="studentTable"></tbody>
+            </table>
+
+            <div class="pagination">
+                <button onclick="prevPage()">Prev</button>
+                <span id="pageInfo"></span>
+                <button onclick="nextPage()">Next</button>
+            </div>
+
+        </div>
+
+    </div>
+
+    <div id="toast"></div>
+
+    <script src="js/app.js"></script>
+</body>
+
+</html>

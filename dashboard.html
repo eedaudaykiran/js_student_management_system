@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+
+    <nav class="top-nav">
+        <h2>🎓 Student Manager</h2>
+        <div class="nav-right">
+            <button onclick="toggleTheme()">🌙</button>
+            <a href="profile.html" class="back-btn">Profile</a>
+            <button onclick="logout()">Logout</button>
+        </div>
+    </nav>
+
+    <div class="dashboard">
+        <div class="dash-card" onclick="goStudents()">
+            <h3>👨‍🎓 Manage Students</h3>
+            <p>Add, Edit, Delete students</p>
+        </div>
+    </div>
+
+    <script src="js/app.js"></script>
+</body>
+
+</html>
